@@ -1,4 +1,3 @@
-```markdown
 # ⚡ High-Performance Hardware Packet Processor with Integrated Hamming ECC
 
 [![VHDL](https://img.shields.io/badge/Language-VHDL-orange.svg?style=for-the-badge)](https://developer.mozilla.org/en-US/docs/Glossary/VHDL)
