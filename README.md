@@ -22,30 +22,24 @@ This project was engineered, simulated, and benchmarked with equal core contribu
 The core computational logic follows a state-of-the-art modular RTL design paradigm. Data packets are ingested serially, structural integrity is validated using hardware decoding, and valid payloads are processed via a deterministic control network.
 
 
-```
-
-```
+```text
               ┌─────────────────────────────────────────┐
               │          TOP-LEVEL PACKET ENGINE        │
               └────────────────────┬────────────────────┘
                                    │
   ┌────────────────────────────────┼────────────────────────────────┐
   ▼                                ▼                                ▼
-
-```
-
 ┌───────────┐                    ┌───────────┐                    ┌───────────┐
 │ SIPO /    │ ── Serial Data ──► │  DECODER  │ ── Error-Free ───► │ CONTROL   │
 │ PISO Layer│ ◄── Parallel Reg ─ │  & ECC    │    Parallel Word   │ UNIT (FSM)│
 └───────────┘                    └─────┬─────┘                    └─────┬─────┘
-│                                │
-Error Status                    Control Paths
-▼                                ▼
-┌───────────┐                    ┌───────────┐
-│ RAM Block │ ◄── Read/Write ─── │    ALU    │
-│  (8x32)   │    Execution Bus   │   Engine  │
-└───────────┘                    └───────────┘
-
+                                       │                                │
+                                 Error Status                     Control Paths
+                                       ▼                                ▼
+                                 ┌───────────┐                    ┌───────────┐
+                                 │ RAM Block │ ◄── Read/Write ─── │    ALU    │
+                                 │  (8x32)   │    Execution Bus   │   Engine  │
+                                 └───────────┘                    └───────────┘
 ```
 
 ### 🛰️ Core Hardware Modules
